@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Maihe VPN - 麦禾云创</title>
+<meta name="description" content="Privacy Policy for Maihe VPN (com.maihe.vpn): no accounts, no browsing logs. Local-only node and quota storage, Google AdMob, Firebase Crashlytics, and event-triggered diagnostic reports.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.8;color:#1f2937;background:#fff}
+h1{font-size:1.6rem;line-height:1.4} h2{font-size:1.25rem;margin-top:32px;border-left:4px solid #0ea5e9;padding-left:10px}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.9em}
+.note{background:#f0f9ff;border:1px solid #38bdf8;padding:12px 14px;border-radius:8px}
+a{color:#0284c7}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8fafc}
+.muted{color:#6b7280;font-size:.9rem}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3395177006385746" crossorigin="anonymous"></script>
+</head>
+<body>
+<h1>Privacy Policy — Maihe VPN</h1>
+<p class="muted">Operator: 麦禾云创 (Maihe Cloud Innovation) &middot; App: Maihe VPN (Android, package <code>com.maihe.vpn</code>) &middot; Effective date: December 6, 2026</p>
+
+<p>This Privacy Policy explains what Maihe VPN ("the App") collects, stores, and shares. In short: <strong>the App has no accounts, no registration, and no login. We do not collect your name, email address, phone number, or browsing history, and we keep no per-user traffic logs.</strong> Your nodes and usage counters live only on your device. The only data that ever leaves your device is (1) advertising and crash data handled by Google services, (2) a diagnostic report sent to our own server only when a connection check fails or the service crashes, and (3) the connectivity checks the App itself performs to tell whether the tunnel works.</p>
+
+<h2>1. Information we do not collect</h2>
+<ul>
+<li><strong>No account data.</strong> The App has no sign-up, sign-in, or user profile. We never ask for your name, email address, phone number, or payment information inside the App.</li>
+<li><strong>No browsing history.</strong> We do not record the websites you visit, the domains you look up, or the contents of your traffic.</li>
+<li><strong>No per-user traffic logs.</strong> We do not keep logs of how much data a specific person used, when they connected, or which node they used. Traffic counters are stored on your device only (see §2).</li>
+<li><strong>No precise location, contacts, photos, or microphone data.</strong> The App does not request any of these permissions. Camera is requested only when you tap "Scan QR code" to add a node (see §8); the camera feed is used only to recognise the code in real time.</li>
+</ul>
+
+<h2>2. Data stored on your device only</h2>
+<p>The following data is stored locally on your device using Android's private app storage (DataStore / SharedPreferences and private files). It is never uploaded by the App, except for the diagnostic report described in §5, which contains none of your node credentials.</p>
+<table>
+<tr><th>What</th><th>Why</th></tr>
+<tr><td>Your proxy nodes (server address, port, protocol, UUID/password, and the name you gave them)</td><td>So you can connect without re-entering them every time. They are stored only on your device.</td></tr>
+<tr><td>Currently selected node</td><td>So the App reconnects to the node you last used.</td></tr>
+<tr><td>Traffic quota counters (bytes used today / this month, rewarded bonus bytes)</td><td>To enforce the free tier's daily and monthly limits (500&nbsp;MB/day, 10&nbsp;GB/month) on the device.</td></tr>
+<tr><td>A random device ID and a random install ID</td><td>Locally generated random identifiers (UUIDs). The device ID is used only for the on-device quota; the install ID is included in diagnostic reports (§5) only to group repeated reports from the same phone. Neither is linked to your identity.</td></tr>
+<tr><td>Service log (last 120 lines) and a crash file (<code>crash-last.txt</code>)</td><td>Local troubleshooting records of connection events and the last crash stack trace. They stay on your device unless you choose to share them with us, or unless the automatic diagnostic report in §5 sends the service log after a failure.</td></tr>
+</table>
+<p>Uninstalling the App deletes all of this local data. Note: Android's Auto Backup (<code>allowBackup</code>) may copy the App's private data to your own Google account if backup is enabled on your device; that copy is held by Google under your account, not by us.</p>
+
+<h2>3. Advertising — Google AdMob</h2>
+<p>The App shows ads provided by Google AdMob: a banner at the bottom of the home screen, an interstitial shown only after you disconnect, and an optional rewarded video that grants +1&nbsp;GB of same-day quota when you choose to watch it. AdMob is operated by Google, and Google may collect and process data as described in its own privacy policy, which may include your device's advertising ID, approximate location derived from your IP address, and ad interaction data, to serve and measure ads.</p>
+<p>Google's Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a><br>
+Google's ad choices / opt-out: <a href="https://adssettings.google.com/">https://adssettings.google.com/</a></p>
+<p>We do not receive your advertising ID or any personal information from AdMob, and we do not sell or share personal information with advertisers.</p>
+
+<h2>4. Crash reporting — Firebase Crashlytics</h2>
+<p>The App uses Firebase Crashlytics (Google) to report crashes and non-fatal errors so we can fix them. A crash report includes the App version, your device model and Android version, the crash stack trace, recent internal log lines, and a Firebase installation ID (a pseudonymous per-install identifier generated by Google). Our code is written to log only connection events and node names — never node links, UUIDs, or passwords — to Crashlytics.</p>
+<p>Crashlytics data is handled by Google under its privacy policy (see §3) and its Firebase data-processing terms. You can turn off crash reporting by uninstalling the App; there is no in-app opt-out switch in the current version.</p>
+
+<h2>5. Diagnostic reports sent to us (only on failure)</h2>
+<p>When a connection self-check fails, or when the VPN service process dies in a crash, the App automatically sends a short diagnostic report to our own server (<code>https://maihe-vpn-diag.zxq4455.workers.dev/log</code>, hosted on Cloudflare Workers and stored in a private Cloudflare R2 bucket). Reports are sent at most once per minute, and if sending fails it is silently dropped — reporting never interferes with the VPN itself.</p>
+<p>A report contains: the time, the App version, the reason (e.g. "self-check failed" or the crash diagnosis), the <em>name</em> of the node you were using (not its address, link, UUID, or password), the connection status, and the last 120 lines of the on-device service log, plus the random install ID from §2. It contains no browsing history and no node credentials.</p>
+<p>We use these reports only to find out why the App failed to connect or crashed. We keep them only as long as needed for troubleshooting. You can ask us to delete reports for your install ID by emailing us (see §9); tell us the install ID shown in the App's exported diagnostic log.</p>
+
+<h2>6. How the VPN works, and what the node sees</h2>
+<p>When you connect, the App builds an encrypted tunnel from your device to a proxy node <em>you</em> configure (your own server, a third-party subscription, or — in the future — a node offered by our service). Your internet traffic travels through that node. The App itself does not record which sites you visit.</p>
+<p>Please understand that any proxy node can, by the nature of the technology, see the domains you connect to and your traffic metadata while it relays them. If the node is yours, that data stays with you; if it belongs to a third party, that party's privacy practices apply. Choose nodes you trust.</p>
+
+<h2>7. Connectivity checks</h2>
+<p>To tell you whether the tunnel actually works, the App performs lightweight checks through the tunnel: fetching <code>https://www.gstatic.com/generate_204</code>, <code>https://www.cloudflare.com/cdn-cgi/trace</code>, and <code>https://api.ipify.org</code> to confirm internet access and display your egress IP address. These services see the egress IP address of the node, as any server you connect to would. No personal data is sent in these checks. On launch, the App also fetches <code>https://maihe334.ccwu.cc/version.json</code> to check for updates; it only reads the version number, notes, and download link, and sends no information about you.</p>
+<p>If you import nodes from a subscription, the App fetches the subscription URL you entered, directly from your device, only when you add or refresh it.</p>
+
+<h2>8. Permissions used</h2>
+<table>
+<tr><th>Permission</th><th>Why it is needed</th></tr>
+<tr><td>Internet</td><td>To run the VPN tunnel and load ads.</td></tr>
+<tr><td>Access network state / change network state</td><td>To detect network changes and re-check connectivity.</td></tr>
+<tr><td>Foreground service (special use: VPN)</td><td>To keep the VPN service running while connected.</td></tr>
+<tr><td>Post notifications (Android 13+)</td><td>To show the "VPN connected" notification.</td></tr>
+<tr><td>Camera</td><td>Only when you tap "Scan QR code" to add a node. The camera feed is used only to recognise the QR code in real time; no photo is taken, stored, or uploaded.</td></tr>
+</table>
+<p>The App requests no location, contacts, storage, or microphone permission. Importing nodes from a file uses Android's system file picker, which you control; the App gets access only to the file you pick.</p>
+
+<h2>9. Data retention and deletion</h2>
+<ul>
+<li><strong>On your device:</strong> deleted when you uninstall the App.</li>
+<li><strong>Diagnostic reports (§5):</strong> kept only as long as needed for troubleshooting; ask us to delete reports for your install ID and we will do so.</li>
+<li><strong>Google services (§3, §4):</strong> retained by Google under its own policies.</li>
+</ul>
+<p>For any privacy question, or to request deletion of your diagnostic reports, email us at <a href="mailto:zxq4455@outlook.com">zxq4455@outlook.com</a>.</p>
+
+<h2>10. Children</h2>
+<p>The App is not directed at children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided information through the App, contact us at the email above and we will delete it.</p>
+
+<h2>11. Changes to this policy</h2>
+<p>We may update this policy when the App changes (for example, if we add an account system, a paid tier, or new third-party services). We will update the effective date at the top of this page and note the change here. Continued use of the App after a change means you accept the updated policy.</p>
+
+<p><a href="/">← Back to Maihe Cloud home</a> ｜ 麦禾云创</p>
+</body>
+</html>
