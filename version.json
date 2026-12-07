@@ -1,1 +1,1 @@
-{"apkUrl":"https://pub-df12c838cc9044b2b0883906436a4e0d.r2.dev/maihe-vpn-debug-70.apk","notes":"新增波斯语界面，系统语言是波斯语时自动切换；更新直接覆盖安装，不用卸载","versionCode":16,"versionName":"1.3.0"}
+{"apkUrl":"https://pub-df12c838cc9044b2b0883906436a4e0d.r2.dev/maihe-vpn-debug-72.apk","notes":"修复节点拉取超时：超时放宽到 30 秒，失败时显示具体原因；更新直接覆盖安装，不用卸载","versionCode":17,"versionName":"1.3.0"}
