@@ -1,1 +1,1 @@
-{"apkUrl":"https://pub-df12c838cc9044b2b0883906436a4e0d.r2.dev/maihe-vpn-debug-64.apk","notes":"英文界面（首页可切换语言：跟随系统/中文/English）、修复扫码导入小火箭 Reality 节点","versionCode":11,"versionName":"1.1.0"}
+{"apkUrl":"https://pub-df12c838cc9044b2b0883906436a4e0d.r2.dev/maihe-vpn-debug-65.apk","notes":"最安全方案：内置节点改运行时拉取，APK 不再放明文节点链接；首次打开自动从服务器取节点","versionCode":12,"versionName":"1.2.0"}
