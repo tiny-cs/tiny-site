@@ -1,1 +1,1 @@
-{"apkUrl":"https://pub-df12c838cc9044b2b0883906436a4e0d.r2.dev/maihe-vpn-debug-73.apk","notes":"修复小图标过小与启动图标渐变被遮住：顶部设置齿轮和底部三个标签图标恢复正常大小，启动图标四周露出蓝紫渐变边框","versionCode":18,"versionName":"1.3.0"}
+{"apkUrl":"https://pub-df12c838cc9044b2b0883906436a4e0d.r2.dev/maihe-vpn-debug-74.apk","notes":"首页/节点/我的三页去重重整：顶栏显示品牌名，盾牌缩小，未连接时隐藏速率卡，流量一行数字加进度条，升级 Pro 入口先收起","versionCode":19,"versionName":"1.3.0"}
