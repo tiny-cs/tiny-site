@@ -20,7 +20,7 @@ th{background:#f8fafc}
 </head>
 <body>
 <h1>Privacy Policy — Maihe VPN</h1>
-<p class="muted">Operator: 麦禾云创 (Maihe Cloud Innovation) &middot; App: Maihe VPN (Android, package <code>com.maihe.vpn</code>) &middot; Effective date: December 6, 2026</p>
+<p class="muted">Operator: 麦禾云创 (Maihe Cloud Innovation) &middot; App: Maihe VPN (Android, package <code>com.maihe.vpn</code>) &middot; Effective date: December 11, 2026</p>
 
 <p>This Privacy Policy explains what Maihe VPN ("the App") collects, stores, and shares. In short: <strong>the App has no accounts, no registration, and no login. We do not collect your name, email address, phone number, or browsing history, and we keep no per-user traffic logs.</strong> Your nodes and usage counters live only on your device. The only data that ever leaves your device is (1) advertising and crash data handled by Google services, (2) a diagnostic report sent to our own server only when a connection check fails or the service crashes, and (3) the connectivity checks the App itself performs to tell whether the tunnel works.</p>
 
@@ -38,7 +38,8 @@ th{background:#f8fafc}
 <tr><th>What</th><th>Why</th></tr>
 <tr><td>Your proxy nodes (server address, port, protocol, UUID/password, and the name you gave them)</td><td>So you can connect without re-entering them every time. They are stored only on your device.</td></tr>
 <tr><td>Currently selected node</td><td>So the App reconnects to the node you last used.</td></tr>
-<tr><td>Traffic quota counters (bytes used today / this month, rewarded bonus bytes)</td><td>To enforce the free tier's daily and monthly limits (500&nbsp;MB/day, 10&nbsp;GB/month) on the device.</td></tr>
+<tr><td>Traffic quota counters (bytes used today / this month, rewarded bonus bytes, and how many rewarded videos you watched today)</td><td>To enforce the free tier's daily and monthly limits (500&nbsp;MB/day, 10&nbsp;GB/month; at most 2 rewarded videos per day) on the device.</td></tr>
+<tr><td>App settings and interest counters (split routing on/off, restricted network mode on/off, and how many times you tapped the Pro entry)</td><td>To remember your preferences and to count, on this device only, how many users are interested in a future Pro tier. These counters are never uploaded.</td></tr>
 <tr><td>A random device ID and a random install ID</td><td>Locally generated random identifiers (UUIDs). The device ID is used only for the on-device quota; the install ID is included in diagnostic reports (§5) only to group repeated reports from the same phone. Neither is linked to your identity.</td></tr>
 <tr><td>Service log (last 120 lines) and a crash file (<code>crash-last.txt</code>)</td><td>Local troubleshooting records of connection events and the last crash stack trace. They stay on your device unless you choose to share them with us, or unless the automatic diagnostic report in §5 sends the service log after a failure.</td></tr>
 </table>
@@ -60,7 +61,7 @@ Google's ad choices / opt-out: <a href="https://adssettings.google.com/">https:/
 <p>We use these reports only to find out why the App failed to connect or crashed. We keep them only as long as needed for troubleshooting. You can ask us to delete reports for your install ID by emailing us (see §9); tell us the install ID shown in the App's exported diagnostic log.</p>
 
 <h2>6. How the VPN works, and what the node sees</h2>
-<p>When you connect, the App builds an encrypted tunnel from your device to a proxy node <em>you</em> configure (your own server, a third-party subscription, or — in the future — a node offered by our service). Your internet traffic travels through that node. The App itself does not record which sites you visit.</p>
+<p>When you connect, the App builds an encrypted tunnel from your device to a proxy node <em>you</em> configure (your own server, a third-party subscription, or one of the 3 Maihe trial nodes built into the App, 500&nbsp;MB/day). Your internet traffic travels through that node. The App itself does not record which sites you visit.</p>
 <p>Please understand that any proxy node can, by the nature of the technology, see the domains you connect to and your traffic metadata while it relays them. If the node is yours, that data stays with you; if it belongs to a third party, that party's privacy practices apply. Choose nodes you trust.</p>
 
 <h2>7. Connectivity checks</h2>
@@ -91,6 +92,7 @@ Google's ad choices / opt-out: <a href="https://adssettings.google.com/">https:/
 
 <h2>11. Changes to this policy</h2>
 <p>We may update this policy when the App changes (for example, if we add an account system, a paid tier, or new third-party services). We will update the effective date at the top of this page and note the change here. Continued use of the App after a change means you accept the updated policy.</p>
+<p class="muted">Change log: December 11, 2026 — the trial nodes are described as they exist today (not "in the future"); the rewarded-video limit is now at most 2 per day; the local-only table now lists the new settings and the Pro-interest tap counter.</p>
 
 <p><a href="/">← Back to Maihe Cloud home</a> ｜ 麦禾云创</p>
 </body>
