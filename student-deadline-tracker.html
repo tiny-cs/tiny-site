@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生优惠截止日期追踪：倒计时、资格自查、日历提醒 - 麦禾云创</title>
+<meta name="description" content="所有学生认证优惠按截止日期排：还剩几天、你能不能领、一键加日历提醒。只收官网核实过的，标明最后核查日期。">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.8;color:#1f2937;background:#fff}
+h1{font-size:1.6rem;line-height:1.4} h2{font-size:1.25rem;margin-top:36px;border-left:4px solid #0ea5e9;padding-left:10px}
+a{color:#0284c7}
+.note{background:#f0f9ff;border:1px solid #38bdf8;padding:12px 14px;border-radius:8px}
+.offer{border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin:12px 0}
+.offer.urgent{border-color:#dc2626;background:#fef2f2}
+.offer.soon{border-color:#f59e0b;background:#fffbeb}
+.offer.ended{opacity:.65;background:#f9fafb}
+.offer h3{margin:0 0 4px;font-size:1.05rem;line-height:1.5}
+.offer p{margin:4px 0;font-size:.95em}
+.meta{color:#6b7280;font-size:.85em}
+.countdown{font-weight:700}
+.countdown.red{color:#dc2626}
+.countdown.amber{color:#d97706}
+.btn{display:inline-block;padding:6px 14px;margin:6px 8px 2px 0;border:1px solid #0ea5e9;border-radius:20px;font-size:.9em;text-decoration:none;cursor:pointer;background:#fff;color:#0284c7}
+.btn:hover{background:#f0f9ff}
+.checker{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.checker label{display:block;margin:10px 0 4px;font-weight:600;font-size:.95em}
+.checker select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:1em;background:#fff}
+.checker button{margin-top:16px;width:100%;padding:12px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:1em;font-weight:700;cursor:pointer}
+.verdict{margin:14px 0 4px;font-weight:700}
+.verdict.can{color:#16a34a}.verdict.extra{color:#d97706}.verdict.cannot{color:#dc2626}
+ul.results{margin:6px 0;padding-left:20px}
+ul.results li{margin:6px 0}
+.reason{color:#6b7280;font-size:.9em}
+@media (max-width:640px){h1{font-size:1.35rem}body{padding:18px 14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3395177006385746" crossorigin="anonymous"></script>
+</head>
+<body>
+<p><a href="/zh/">← 回中文首页</a> ｜ <a href="/en/student-deadline-tracker.html">English</a></p>
+<h1>⏰ 学生优惠截止日期追踪</h1>
+<p>学生认证能白拿的 AI 和开发工具都在这里，按截止日期排。限时的标还剩几天，长期开放的单独列，已经关门的标已结束，不拿过期优惠糊弄人。每条都标了最后核查日期和官方来源。</p>
+<div class="note">最近的截止日：<strong>Google AI Pro / AI Plus 学生优惠 2026 年 12 月 31 日截止领取</strong>，美国学生领 AI Pro，其他多数地区领 AI Plus，中国大陆、香港、澳门、加拿大不在范围内。往下看倒计时，顺手把提醒加进日历。</div>
+
+<h2>🔍 资格自查：我能领哪些？</h2>
+<div class="checker">
+<label for="region">你学校所在的国家/地区</label>
+<select id="region">
+<option value="US">美国</option>
+<option value="CN">中国大陆</option>
+<option value="HKMO">香港 / 澳门</option>
+<option value="TW">中国台湾</option>
+<option value="CA">加拿大</option>
+<option value="OTHER">其他国家或地区</option>
+</select>
+<label for="stage">你现在的阶段</label>
+<select id="stage">
+<option value="undergrad">本科在读</option>
+<option value="grad">研究生在读</option>
+<option value="high">高中在读</option>
+<option value="none">不是学生</option>
+</select>
+<label for="email">你有学校发的邮箱吗？</label>
+<select id="email">
+<option value="yes">有</option>
+<option value="no">没有</option>
+</select>
+<button onclick="runCheck()">查一下</button>
+<div id="checkResults"></div>
+</div>
+
+<h2>⏳ 限时优惠倒计时</h2>
+<div id="datedList"><p>加载中…</p></div>
+
+<h2>♾️ 长期开放（在读就能领）</h2>
+<div id="rollingList"><p>加载中…</p></div>
+
+<h2>🚫 已经结束</h2>
+<div id="endedList"><p>加载中…</p></div>
+
+<p class="meta">说明：资格自查是按各家公开规则做的初步判断，最终以官方认证结果为准。优惠规则随时会变，领取前点官方来源确认。每条数据的最后核查日期标在卡片上；发现过期或错误，欢迎到<a href="https://t.me/maihe334">电报群</a>告诉我们。</p>
+
+<p><a href="/zh/">← 回导航站首页</a> ｜ 麦禾云创</p>
+
+<script>
+var DATA_URL = 'zh/data.json';
+var offers = [];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function daysLeft(deadline){
+  var p = deadline.split('-');
+  var end = Date.UTC(+p[0], +p[1]-1, +p[2]);
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((end - today) / 86400000);
+}
+
+function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+
+function downloadICS(o){
+  var p = o.deadline.split('-');
+  var start = p[0]+p[1]+p[2];
+  var next = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]+1));
+  var end = next.getUTCFullYear() + String(next.getUTCMonth()+1).padStart(2,'0') + String(next.getUTCDate()).padStart(2,'0');
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  var slug = (o.link||o.title).split('/').pop().replace('.html','').replace(/[^a-z0-9-]/gi,'-');
+  var lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maihe Cloud//Student Deadline Tracker//ZH',
+    'BEGIN:VEVENT','UID:'+slug+'-deadline@maihe334.ccwu.cc','DTSTAMP:'+stamp,
+    'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,
+    'SUMMARY:'+icsEscape('截止日：'+o.title),
+    'DESCRIPTION:'+icsEscape(o.eligibility+' 教程：'+(o.link||'')+' 官方来源：'+(o.sourceUrl||'')),
+    'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('还有 3 天截止：'+o.title),'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'];
+  var blob = new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = slug + '-deadline.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 1000);
+}
+
+function gcalLink(o){
+  var p = o.deadline.split('-');
+  var start = p[0]+p[1]+p[2];
+  var next = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]+1));
+  var end = next.getUTCFullYear() + String(next.getUTCMonth()+1).padStart(2,'0') + String(next.getUTCDate()).padStart(2,'0');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('截止日：'+o.title)
+    + '&dates=' + start + '/' + end
+    + '&details=' + encodeURIComponent(o.eligibility+'\n教程：'+(o.link||'')+'\n官方来源：'+(o.sourceUrl||''));
+}
+
+function offerCard(o, kind){
+  var html = '<div class="offer' + (kind==='ended' ? ' ended' : '') + '" data-slug="' + esc((o.link||'').split('/').pop()) + '">';
+  html += '<h3>' + esc(o.title) + '</h3>';
+  html += '<p>' + esc(o.desc) + '</p>';
+  if(kind==='dated'){
+    var d = daysLeft(o.deadline);
+    var cls = d<=7 ? 'countdown red' : (d<=30 ? 'countdown amber' : 'countdown');
+    var label = d>0 ? '还剩 '+d+' 天' : (d===0 ? '今天截止' : '已过期 '+(-d)+' 天');
+    html += '<p><span class="'+cls+'">⏳ '+label+'</span>（截止 '+esc(o.deadline)+'）</p>';
+  } else if(kind==='ended'){
+    html += '<p><span class="countdown red">已结束</span>（'+esc(o.deadline)+' 关闭）</p>';
+  } else {
+    html += '<p><span class="countdown">长期开放</span>，在读期间可领</p>';
+  }
+  html += '<p>'+esc(o.eligibility)+'</p>';
+  html += '<p class="meta">认证方式：'+esc(o.verifyMethod)+' ｜ 最后核查：'+esc(o.lastChecked)
+        + (o.sourceUrl ? ' ｜ <a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">官方来源</a>' : '') + '</p>';
+  if(o.link) html += '<a class="btn" href="'+esc(o.link)+'">看教程</a>';
+  if(kind==='dated' && daysLeft(o.deadline) >= 0){
+    html += '<button class="btn" onclick="downloadICSByTitle(this)">📅 下载日历提醒 (.ics)</button>';
+    html += '<a class="btn" href="'+esc(gcalLink(o))+'" target="_blank" rel="noopener">加到 Google 日历</a>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function downloadICSByTitle(btn){
+  var card = btn.closest('.offer');
+  var slug = card.getAttribute('data-slug');
+  var o = offers.filter(function(x){return (x.link||'').split('/').pop()===slug;})[0];
+  if(o) downloadICS(o);
+}
+
+function render(){
+  var dated = offers.filter(function(o){return o.status==='open' && o.deadline;})
+                    .sort(function(a,b){return daysLeft(a.deadline)-daysLeft(b.deadline);});
+  var rolling = offers.filter(function(o){return o.status==='open' && !o.deadline;});
+  var ended = offers.filter(function(o){return o.status==='ended';})
+                    .sort(function(a,b){return a.deadline<b.deadline?1:-1;});
+  document.getElementById('datedList').innerHTML = dated.length ? dated.map(function(o){
+    var d = daysLeft(o.deadline);
+    var html = offerCard(o,'dated');
+    if(d<=7) html = html.replace('class="offer"','class="offer urgent"');
+    else if(d<=30) html = html.replace('class="offer"','class="offer soon"');
+    return html;
+  }).join('') : '<p>目前没有限时优惠。</p>';
+  document.getElementById('rollingList').innerHTML = rolling.map(function(o){return offerCard(o,'rolling');}).join('');
+  document.getElementById('endedList').innerHTML = ended.map(function(o){return offerCard(o,'ended');}).join('');
+}
+
+function verdict(o, region, stage, email){
+  var reasons = [];
+  if(stage==='none') return {level:'cannot', reasons:['这些优惠都要求在读学生身份']};
+  if(o.stages.indexOf(stage)===-1) return {level:'cannot', reasons:['你的阶段不符合要求（见卡片说明）']};
+  if(o.regions.mode==='exclude' && o.regions.list.indexOf(region)!==-1)
+    return {level:'cannot', reasons:['你学校所在地区不在优惠范围内']};
+  var level = 'can';
+  if(o.regions.mode==='include' && o.regions.list.indexOf(region)===-1){
+    level = 'extra'; reasons.push('标价是美国区，你所在地区的价格和可用性要去当地学生页确认');
+  }
+  if(o.schoolEmail==='required' && email==='no')
+    return {level:'cannot', reasons:['必须用学校邮箱，学生证不能代替']};
+  if(o.schoolEmail==='preferred' && email==='no'){
+    level = 'extra'; reasons.push('没有学校邮箱也可以走上传学生证/在读证明的路，慢一些');
+  }
+  return {level:level, reasons:reasons};
+}
+
+function runCheck(){
+  var region = document.getElementById('region').value;
+  var stage = document.getElementById('stage').value;
+  var email = document.getElementById('email').value;
+  var groups = {can:[], extra:[], cannot:[]};
+  offers.filter(function(o){return o.status==='open';}).forEach(function(o){
+    var v = verdict(o, region, stage, email);
+    groups[v.level].push({o:o, reasons:v.reasons});
+  });
+  function list(items){
+    return '<ul class="results">' + items.map(function(it){
+      return '<li>' + (it.o.link ? '<a href="'+esc(it.o.link)+'">'+esc(it.o.title)+'</a>' : esc(it.o.title))
+        + (it.reasons.length ? ' <span class="reason">— '+esc(it.reasons.join('；'))+'</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  var html = '';
+  if(groups.can.length) html += '<p class="verdict can">✅ 你大概率能直接领（'+groups.can.length+' 个）</p>' + list(groups.can);
+  if(groups.extra.length) html += '<p class="verdict extra">⚠️ 能领，但有额外条件（'+groups.extra.length+' 个）</p>' + list(groups.extra);
+  if(groups.cannot.length) html += '<p class="verdict cannot">🚫 你现在领不了（'+groups.cannot.length+' 个）</p>' + list(groups.cannot);
+  html += '<p class="meta">初步判断，最终以官方认证结果为准。点标题看教程。</p>';
+  document.getElementById('checkResults').innerHTML = html;
+}
+
+fetch(DATA_URL).then(function(r){return r.json();}).then(function(data){
+  offers = data.filter(function(d){return d.status;});
+  render();
+}).catch(function(){
+  document.getElementById('datedList').innerHTML = '<p>数据加载失败，请刷新重试。</p>';
+});
+</script>
+</body>
+</html>

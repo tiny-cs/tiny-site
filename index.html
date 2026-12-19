@@ -334,9 +334,14 @@
       <h2 style="font-size:1.05rem;margin-bottom:8px;">🛡️ Maihe VPN closed testers wanted</h2>
       <p style="color:var(--text-sub);font-size:.9rem;line-height:1.7;">Our Android subscription client is in Google Play closed testing — we need 12 testers for 14 days. Two steps: <a href="https://groups.google.com/g/maihe-vpn-testers" target="_blank" style="color:var(--accent);">1. Join the Google Group</a> · <a href="https://play.google.com/apps/testing/com.maihe.vpn" target="_blank" style="color:var(--accent);">2. Become a tester</a>. Details on the <a href="/en/maihe-vpn.html" style="color:var(--accent);">Maihe VPN page</a>.</p>
     </section>
+    <!-- Student offer deadline tracker -->
+    <section style="max-width:760px;margin:0 auto 28px;background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(15,23,42,.8));border:1px solid rgba(251,191,36,.5);border-radius:12px;padding:16px 20px;">
+      <h2 style="font-size:1.05rem;margin-bottom:8px;">⏰ New tool: Student Offer Deadline Tracker</h2>
+      <p style="color:var(--text-sub);font-size:.9rem;line-height:1.7;">Every student offer sorted by deadline, with countdowns, an eligibility checker, and calendar reminders. Nearest cutoff: <strong>Google AI Pro / AI Plus student offer ends Dec 31, 2026</strong>. <a href="/en/student-deadline-tracker.html" style="color:var(--accent);">Open the tracker →</a></p>
+    </section>
     <!-- Live student discount status -->
     <section class="status">
-      <h2>📋 Student Discount Status · Verified Nov 20, 2026</h2>
+      <h2>📋 Student Discount Status · Verified Dec 18, 2026</h2>
       <table>
         <tr><th>Offer</th><th>Status</th><th>What you get</th><th>Deadline</th></tr>
         <tr><td>Google AI Pro</td><td class="open">Open</td><td>US students: 12 months of AI Pro; other regions: AI Plus</td><td>Dec 31, 2026</td></tr>
@@ -347,7 +352,7 @@
         <tr><td>Azure for Students</td><td class="open">Open</td><td>$100 credit for 12 months, no credit card</td><td>Renew yearly</td></tr>
         <tr><td>Microsoft 365 Education</td><td class="open">Open</td><td>Word, Excel, PowerPoint web apps and Teams</td><td>While enrolled</td></tr>
         <tr><td>Spotify Student</td><td class="open">Open</td><td>$6.99/mo, includes Hulu (with ads, US)</td><td>Up to 4 years</td></tr>
-        <tr><td>Amazon Prime Student</td><td class="open">Open</td><td>First 6 months free, then $7.49/mo (US)</td><td>Up to 4 years</td></tr>
+        <tr><td>Amazon Prime for Young Adults (Prime Student)</td><td class="open">Open</td><td>First 6 months free, then $7.49/mo (US)</td><td>Up to 4 years</td></tr>
         <tr><td>YouTube Premium Student</td><td class="open">Open</td><td>$8.99/mo, includes YouTube Music (US)</td><td>Up to 4 years</td></tr>
         <tr><td>ChatGPT Plus Student</td><td class="closed">Ended</td><td>Was 4 months free</td><td>Closed Oct 31, 2026</td></tr>
         <tr><td>Cursor Student Pro</td><td class="closed">Ended</td><td>Was 1 year of Pro free</td><td>Closed Jun 25, 2026</td></tr>
@@ -415,6 +420,7 @@
       const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
 
       const filtered = allData.filter(item => {
+        if (item.toolOnly) return false;
         const matchCategory = keyword ? true : (currentCategory === 'home' ? true : (item.section === currentCategory));
         const matchKeyword = item.title.toLowerCase().includes(keyword) ||
                              item.desc.toLowerCase().includes(keyword) ||
