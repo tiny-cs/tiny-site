@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Offer Deadline Tracker: Countdowns, Eligibility Checker, Calendar Reminders - Maihe Cloud</title>
+<meta name="description" content="Every student-verification offer sorted by deadline: days left, whether you qualify, and one-click calendar reminders. Only offers verified on official pages, with last-checked dates.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.8;color:#1f2937;background:#fff}
+h1{font-size:1.6rem;line-height:1.4} h2{font-size:1.25rem;margin-top:36px;border-left:4px solid #0ea5e9;padding-left:10px}
+a{color:#0284c7}
+.note{background:#f0f9ff;border:1px solid #38bdf8;padding:12px 14px;border-radius:8px}
+.offer{border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin:12px 0}
+.offer.urgent{border-color:#dc2626;background:#fef2f2}
+.offer.soon{border-color:#f59e0b;background:#fffbeb}
+.offer.ended{opacity:.65;background:#f9fafb}
+.offer h3{margin:0 0 4px;font-size:1.05rem;line-height:1.5}
+.offer p{margin:4px 0;font-size:.95em}
+.meta{color:#6b7280;font-size:.85em}
+.countdown{font-weight:700}
+.countdown.red{color:#dc2626}
+.countdown.amber{color:#d97706}
+.btn{display:inline-block;padding:6px 14px;margin:6px 8px 2px 0;border:1px solid #0ea5e9;border-radius:20px;font-size:.9em;text-decoration:none;cursor:pointer;background:#fff;color:#0284c7}
+.btn:hover{background:#f0f9ff}
+.checker{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.checker label{display:block;margin:10px 0 4px;font-weight:600;font-size:.95em}
+.checker select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:1em;background:#fff}
+.checker button{margin-top:16px;width:100%;padding:12px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:1em;font-weight:700;cursor:pointer}
+.verdict{margin:14px 0 4px;font-weight:700}
+.verdict.can{color:#16a34a}.verdict.extra{color:#d97706}.verdict.cannot{color:#dc2626}
+ul.results{margin:6px 0;padding-left:20px}
+ul.results li{margin:6px 0}
+.reason{color:#6b7280;font-size:.9em}
+@media (max-width:640px){h1{font-size:1.35rem}body{padding:18px 14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3395177006385746" crossorigin="anonymous"></script>
+</head>
+<body>
+<p><a href="/en/">← Back to homepage</a> ｜ <a href="/student-deadline-tracker.html">中文版</a></p>
+<h1>⏰ Student Offer Deadline Tracker</h1>
+<p>Every free AI and dev tool you can claim with student verification, sorted by deadline. Limited-time offers show days left, rolling offers are listed separately, and closed ones are marked ended — we don't pass off expired offers as live. Each entry shows its last-checked date and official source.</p>
+<div class="note">Nearest deadline: <strong>the Google AI Pro / AI Plus student offer must be redeemed by Dec 31, 2026</strong>. US students get AI Pro, most other regions get AI Plus; mainland China, Hong Kong, Macau and Canada are excluded. See the countdown below and add a calendar reminder.</div>
+
+<h2>🔍 Eligibility checker: what can I claim?</h2>
+<div class="checker">
+<label for="region">Country/region where your school is</label>
+<select id="region">
+<option value="US">United States</option>
+<option value="CN">Mainland China</option>
+<option value="HKMO">Hong Kong / Macau</option>
+<option value="TW">Taiwan</option>
+<option value="CA">Canada</option>
+<option value="OTHER">Another country or region</option>
+</select>
+<label for="stage">Your current stage</label>
+<select id="stage">
+<option value="undergrad">Undergraduate</option>
+<option value="grad">Graduate student</option>
+<option value="high">High school</option>
+<option value="none">Not a student</option>
+</select>
+<label for="email">Do you have a school-issued email?</label>
+<select id="email">
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+<button onclick="runCheck()">Check</button>
+<div id="checkResults"></div>
+</div>
+
+<h2>⏳ Limited-time offers, by deadline</h2>
+<div id="datedList"><p>Loading…</p></div>
+
+<h2>♾️ Rolling offers (claim while enrolled)</h2>
+<div id="rollingList"><p>Loading…</p></div>
+
+<h2>🚫 Already ended</h2>
+<div id="endedList"><p>Loading…</p></div>
+
+<p class="meta">Note: the checker is a first pass based on each provider's published rules; the official verification result is what counts. Rules change — confirm on the official source before claiming. Last-checked dates are on each card; spot something stale? Tell us in the <a href="https://t.me/maihe334">Telegram group</a>.</p>
+
+<p><a href="/en/">← Back to homepage</a> ｜ Maihe Cloud</p>
+
+<script>
+var DATA_URL = 'data.json';
+var offers = [];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function daysLeft(deadline){
+  var p = deadline.split('-');
+  var end = Date.UTC(+p[0], +p[1]-1, +p[2]);
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((end - today) / 86400000);
+}
+
+function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+
+function downloadICS(o){
+  var p = o.deadline.split('-');
+  var start = p[0]+p[1]+p[2];
+  var next = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]+1));
+  var end = next.getUTCFullYear() + String(next.getUTCMonth()+1).padStart(2,'0') + String(next.getUTCDate()).padStart(2,'0');
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  var slug = (o.link||o.title).split('/').pop().replace('.html','').replace(/[^a-z0-9-]/gi,'-');
+  var lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maihe Cloud//Student Deadline Tracker//EN',
+    'BEGIN:VEVENT','UID:'+slug+'-deadline@maihe334.ccwu.cc','DTSTAMP:'+stamp,
+    'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,
+    'SUMMARY:'+icsEscape('Deadline: '+o.title),
+    'DESCRIPTION:'+icsEscape(o.eligibility+' Tutorial: '+(o.link||'')+' Official source: '+(o.sourceUrl||'')),
+    'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('3 days left: '+o.title),'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'];
+  var blob = new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = slug + '-deadline.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 1000);
+}
+
+function gcalLink(o){
+  var p = o.deadline.split('-');
+  var start = p[0]+p[1]+p[2];
+  var next = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]+1));
+  var end = next.getUTCFullYear() + String(next.getUTCMonth()+1).padStart(2,'0') + String(next.getUTCDate()).padStart(2,'0');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Deadline: '+o.title)
+    + '&dates=' + start + '/' + end
+    + '&details=' + encodeURIComponent(o.eligibility+'\nTutorial: '+(o.link||'')+'\nOfficial source: '+(o.sourceUrl||''));
+}
+
+function offerCard(o, kind){
+  var html = '<div class="offer' + (kind==='ended' ? ' ended' : '') + '" data-slug="' + esc((o.link||'').split('/').pop()) + '">';
+  html += '<h3>' + esc(o.title) + '</h3>';
+  html += '<p>' + esc(o.desc) + '</p>';
+  if(kind==='dated'){
+    var d = daysLeft(o.deadline);
+    var cls = d<=7 ? 'countdown red' : (d<=30 ? 'countdown amber' : 'countdown');
+    var label = d>0 ? d+' days left' : (d===0 ? 'Ends today' : 'Expired '+(-d)+' days ago');
+    html += '<p><span class="'+cls+'">⏳ '+label+'</span> (deadline '+esc(o.deadline)+')</p>';
+  } else if(kind==='ended'){
+    html += '<p><span class="countdown red">Ended</span> (closed '+esc(o.deadline)+')</p>';
+  } else {
+    html += '<p><span class="countdown">Rolling</span> — claim any time while enrolled</p>';
+  }
+  html += '<p>'+esc(o.eligibility)+'</p>';
+  html += '<p class="meta">Verification: '+esc(o.verifyMethod)+' ｜ Last checked: '+esc(o.lastChecked)
+        + (o.sourceUrl ? ' ｜ <a href="'+esc(o.sourceUrl)+'" target="_blank" rel="noopener">Official source</a>' : '') + '</p>';
+  if(o.link) html += '<a class="btn" href="'+esc(o.link)+'">Read the tutorial</a>';
+  if(kind==='dated' && daysLeft(o.deadline) >= 0){
+    html += '<button class="btn" onclick="downloadICSByTitle(this)">📅 Download calendar reminder (.ics)</button>';
+    html += '<a class="btn" href="'+esc(gcalLink(o))+'" target="_blank" rel="noopener">Add to Google Calendar</a>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function downloadICSByTitle(btn){
+  var card = btn.closest('.offer');
+  var slug = card.getAttribute('data-slug');
+  var o = offers.filter(function(x){return (x.link||'').split('/').pop()===slug;})[0];
+  if(o) downloadICS(o);
+}
+
+function render(){
+  var dated = offers.filter(function(o){return o.status==='open' && o.deadline;})
+                    .sort(function(a,b){return daysLeft(a.deadline)-daysLeft(b.deadline);});
+  var rolling = offers.filter(function(o){return o.status==='open' && !o.deadline;});
+  var ended = offers.filter(function(o){return o.status==='ended';})
+                    .sort(function(a,b){return a.deadline<b.deadline?1:-1;});
+  document.getElementById('datedList').innerHTML = dated.length ? dated.map(function(o){
+    var d = daysLeft(o.deadline);
+    var html = offerCard(o,'dated');
+    if(d<=7) html = html.replace('class="offer"','class="offer urgent"');
+    else if(d<=30) html = html.replace('class="offer"','class="offer soon"');
+    return html;
+  }).join('') : '<p>No limited-time offers right now.</p>';
+  document.getElementById('rollingList').innerHTML = rolling.map(function(o){return offerCard(o,'rolling');}).join('');
+  document.getElementById('endedList').innerHTML = ended.map(function(o){return offerCard(o,'ended');}).join('');
+}
+
+function verdict(o, region, stage, email){
+  var reasons = [];
+  if(stage==='none') return {level:'cannot', reasons:['all of these require current student status']};
+  if(o.stages.indexOf(stage)===-1) return {level:'cannot', reasons:['your stage does not qualify (see the card)']};
+  if(o.regions.mode==='exclude' && o.regions.list.indexOf(region)!==-1)
+    return {level:'cannot', reasons:['your school region is excluded from this offer']};
+  var level = 'can';
+  if(o.regions.mode==='include' && o.regions.list.indexOf(region)===-1){
+    level = 'extra'; reasons.push('prices shown are US; check your local student page for price and availability');
+  }
+  if(o.schoolEmail==='required' && email==='no')
+    return {level:'cannot', reasons:['a school email is required; student ID does not substitute']};
+  if(o.schoolEmail==='preferred' && email==='no'){
+    level = 'extra'; reasons.push('no school email means the slower upload-documents route');
+  }
+  return {level:level, reasons:reasons};
+}
+
+function runCheck(){
+  var region = document.getElementById('region').value;
+  var stage = document.getElementById('stage').value;
+  var email = document.getElementById('email').value;
+  var groups = {can:[], extra:[], cannot:[]};
+  offers.filter(function(o){return o.status==='open';}).forEach(function(o){
+    var v = verdict(o, region, stage, email);
+    groups[v.level].push({o:o, reasons:v.reasons});
+  });
+  function list(items){
+    return '<ul class="results">' + items.map(function(it){
+      return '<li>' + (it.o.link ? '<a href="'+esc(it.o.link)+'">'+esc(it.o.title)+'</a>' : esc(it.o.title))
+        + (it.reasons.length ? ' <span class="reason">— '+esc(it.reasons.join('; '))+'</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  var html = '';
+  if(groups.can.length) html += '<p class="verdict can">✅ You can probably claim these now ('+groups.can.length+')</p>' + list(groups.can);
+  if(groups.extra.length) html += '<p class="verdict extra">⚠️ Claimable, with extra conditions ('+groups.extra.length+')</p>' + list(groups.extra);
+  if(groups.cannot.length) html += '<p class="verdict cannot">🚫 Not available to you right now ('+groups.cannot.length+')</p>' + list(groups.cannot);
+  html += '<p class="meta">First-pass judgment only; official verification decides. Click a title for the tutorial.</p>';
+  document.getElementById('checkResults').innerHTML = html;
+}
+
+fetch(DATA_URL).then(function(r){return r.json();}).then(function(data){
+  offers = data.filter(function(d){return d.status;});
+  render();
+}).catch(function(){
+  document.getElementById('datedList').innerHTML = '<p>Failed to load data. Please refresh.</p>';
+});
+</script>
+</body>
+</html>
