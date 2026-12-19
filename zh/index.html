@@ -334,9 +334,14 @@
       <h2 style="font-size:1.05rem;margin-bottom:8px;">🛡️ 麦禾 VPN 招募封闭测试人员</h2>
       <p style="color:var(--text-sub);font-size:.9rem;line-height:1.7;">我们的安卓订阅客户端正在 Play 商店封闭测试，需要 12 个人参加满 14 天。两步：<a href="https://groups.google.com/g/maihe-vpn-testers" target="_blank" style="color:var(--accent);">1. 加谷歌群</a> · <a href="https://play.google.com/apps/testing/com.maihe.vpn" target="_blank" style="color:var(--accent);">2. 点「成为测试人员」</a>。详情看 <a href="/maihe-vpn.html" style="color:var(--accent);">麦禾 VPN 页</a>。</p>
     </section>
+    <!-- 学生优惠截止日期追踪工具 -->
+    <section style="max-width:760px;margin:0 auto 28px;background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(15,23,42,.8));border:1px solid rgba(251,191,36,.5);border-radius:12px;padding:16px 20px;">
+      <h2 style="font-size:1.05rem;margin-bottom:8px;">⏰ 新工具：学生优惠截止日期追踪</h2>
+      <p style="color:var(--text-sub);font-size:.9rem;line-height:1.7;">所有学生优惠按截止日期排，带倒计时、资格自查和日历提醒。最近的截止日：<strong>Google AI Pro / AI Plus 学生优惠 2026 年 12 月 31 日截止</strong>。<a href="/student-deadline-tracker.html" style="color:var(--accent);">打开追踪工具 →</a></p>
+    </section>
     <!-- 学生优惠实时状态 -->
     <section class="status">
-      <h2>📋 学生优惠状态 · 2026-11-20 核实</h2>
+      <h2>📋 学生优惠状态 · 2026-12-18 核实</h2>
       <table>
         <tr><th>优惠</th><th>状态</th><th>给什么</th><th>截止</th></tr>
         <tr><td>Google AI Pro</td><td class="open">进行中</td><td>美国学生 12 个月 AI Pro，其他地区 AI Plus</td><td>2026-12-31</td></tr>
@@ -347,7 +352,7 @@
         <tr><td>Azure 学生版</td><td class="open">进行中</td><td>$100 额度 12 个月，不用信用卡</td><td>在读每年续</td></tr>
         <tr><td>Microsoft 365 教育版</td><td class="open">进行中</td><td>Word、Excel、PowerPoint 网页版和 Teams</td><td>在读期间</td></tr>
         <tr><td>Spotify 学生版</td><td class="open">进行中</td><td>$6.99/月，含 Hulu（带广告，美国）</td><td>最多 4 年</td></tr>
-        <tr><td>Amazon Prime Student</td><td class="open">进行中</td><td>前 6 个月免费，之后 $7.49/月（美国）</td><td>最多 4 年</td></tr>
+        <tr><td>Amazon Prime for Young Adults（原 Prime Student）</td><td class="open">进行中</td><td>前 6 个月免费，之后 $7.49/月（美国）</td><td>最多 4 年</td></tr>
         <tr><td>YouTube Premium 学生版</td><td class="open">进行中</td><td>$8.99/月，含 YouTube Music（美国）</td><td>最多 4 年</td></tr>
         <tr><td>ChatGPT Plus 学生</td><td class="closed">已结束</td><td>曾给 4 个月免费</td><td>2026-10-31 关闭</td></tr>
         <tr><td>Cursor 学生 Pro</td><td class="closed">已结束</td><td>曾给 1 年 Pro 免费</td><td>2026-06-25 关闭</td></tr>
@@ -415,6 +420,7 @@
       const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
 
       const filtered = allData.filter(item => {
+        if (item.toolOnly) return false;
         // 如果输入了搜索关键词，则跨分类全局搜索；若未输入关键词，则严格按照当前选中的分类标签显示
         const matchCategory = keyword ? true : (currentCategory === 'home' ? true : (item.section === currentCategory));
         const matchKeyword = item.title.toLowerCase().includes(keyword) || 
