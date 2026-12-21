@@ -1,31 +1,31 @@
 [
   {
     "badge": "Tutorial",
+    "deadline": "2026-12-31",
     "desc": "Verified students aged 18+ get 12 months of Google AI Pro / AI Plus free via SheerID. Redeem by Dec 31, 2026.",
+    "eligibility": "18+, currently enrolled in higher education. US students get AI Pro, most other regions AI Plus. Mainland China, Hong Kong, Macau and Canada are excluded. Personal Gmail login, payment method required.",
     "featured": true,
     "icon": "🎓",
+    "lastChecked": "2026-12-19",
     "link": "https://maihe334.ccwu.cc/en/google-student-verification.html",
-    "section": "ai",
-    "tag": "Free/Limited time",
-    "title": "🎓 Google AI Pro Free for 12 Months with Student Verification",
-    "status": "open",
-    "deadline": "2026-12-31",
     "regions": {
-      "mode": "exclude",
       "list": [
         "CN",
         "HKMO",
         "CA"
-      ]
+      ],
+      "mode": "exclude"
     },
+    "schoolEmail": "not-needed",
+    "section": "ai",
+    "sourceUrl": "https://one.google.com/ai-student",
     "stages": [
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "not-needed",
-    "lastChecked": "2026-12-19",
-    "sourceUrl": "https://one.google.com/ai-student",
-    "eligibility": "18+, currently enrolled in higher education. US students get AI Pro, most other regions AI Plus. Mainland China, Hong Kong, Macau and Canada are excluded. Personal Gmail login, payment method required.",
+    "status": "open",
+    "tag": "Free/Limited time",
+    "title": "🎓 Google AI Pro Free for 12 Months with Student Verification",
     "verifyMethod": "SheerID student verification"
   },
   {
@@ -40,100 +40,100 @@
   },
   {
     "badge": "Tutorial",
-    "desc": "Verify your student status once and get Copilot, GitHub Pro, $100 Azure credit, free JetBrains and about 80 perks. Ages 13+ can apply.",
-    "icon": "🐙",
-    "link": "https://maihe334.ccwu.cc/en/github-student-pack-tutorial.html",
-    "section": "dev",
-    "tag": "Free/Student",
-    "title": "🐙 GitHub Student Pack: 80+ Developer Perks with One Verification",
-    "status": "open",
     "deadline": null,
+    "desc": "Verify your student status once and get Copilot, GitHub Pro, $100 Azure credit, free JetBrains and about 80 perks. Ages 13+ can apply.",
+    "eligibility": "Age 13+, enrolled in a degree/diploma program (high school counts). School email is fastest; student ID or enrollment proof also works.",
+    "icon": "🐙",
+    "lastChecked": "2026-11-16",
+    "link": "https://maihe334.ccwu.cc/en/github-student-pack-tutorial.html",
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "preferred",
+    "section": "dev",
+    "sourceUrl": "https://education.github.com/pack",
     "stages": [
       "high",
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "preferred",
-    "lastChecked": "2026-11-16",
-    "sourceUrl": "https://education.github.com/pack",
-    "eligibility": "Age 13+, enrolled in a degree/diploma program (high school counts). School email is fastest; student ID or enrollment proof also works.",
+    "status": "open",
+    "tag": "Free/Student",
+    "title": "🐙 GitHub Student Pack: 80+ Developer Perks with One Verification",
     "verifyMethod": "GitHub Education verification"
   },
   {
     "badge": "Free for Students",
+    "deadline": null,
     "desc": "All 10 IDEs free, renewable every year while you're a student. Verify with a school email, ISIC, or the GitHub Student Pack.",
+    "eligibility": "Full-time student in a program of one year or more. Verify with school email, ISIC/ITIC card, or GitHub Student Pack.",
     "featured": false,
     "icon": "💻",
+    "lastChecked": "2026-11-19",
     "link": "https://maihe334.ccwu.cc/en/jetbrains-student-pack.html",
-    "section": "dev",
-    "tag": "Developer Tools",
-    "title": "🎓 JetBrains Student Pack: All IDEs Free for a Year",
-    "status": "open",
-    "deadline": null,
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "preferred",
+    "section": "dev",
+    "sourceUrl": "https://www.jetbrains.com/academy/student-pack/",
     "stages": [
       "high",
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "preferred",
-    "lastChecked": "2026-11-19",
-    "sourceUrl": "https://www.jetbrains.com/academy/student-pack/",
-    "eligibility": "Full-time student in a program of one year or more. Verify with school email, ISIC/ITIC card, or GitHub Student Pack.",
+    "status": "open",
+    "tag": "Developer Tools",
+    "title": "🎓 JetBrains Student Pack: All IDEs Free for a Year",
     "verifyMethod": "School email / ISIC / GitHub Student Pack"
   },
   {
     "badge": "Tutorial",
+    "deadline": null,
     "desc": "Verify with your school email and re-verify once a year. Unlimited pages, unlimited uploads, 30-day version history.",
+    "eligibility": "Higher-education students and teachers at WHED-listed schools. Account email must be your school email; student ID does not substitute. K-12 not eligible.",
     "featured": false,
     "icon": "📝",
+    "lastChecked": "2026-11-20",
     "link": "https://maihe334.ccwu.cc/en/notion-education.html",
-    "section": "dev",
-    "tag": "Productivity",
-    "title": "📝 Notion Education: Free Plus Plan for Students",
-    "status": "open",
-    "deadline": null,
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "required",
+    "section": "dev",
+    "sourceUrl": "https://www.notion.com/help/notion-for-education",
     "stages": [
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "required",
-    "lastChecked": "2026-11-20",
-    "sourceUrl": "https://www.notion.com/help/notion-for-education",
-    "eligibility": "Higher-education students and teachers at WHED-listed schools. Account email must be your school email; student ID does not substitute. K-12 not eligible.",
+    "status": "open",
+    "tag": "Productivity",
+    "title": "📝 Notion Education: Free Plus Plan for Students",
     "verifyMethod": "School email (automatic)"
   },
   {
     "badge": "Tutorial",
+    "deadline": null,
     "desc": "Free Professional plan after verification: unlimited files and real-time collaboration. Apply with a school email at figma.com/education/apply.",
+    "eligibility": "Students and teachers in class (university, high school, recognized bootcamps). Must apply with a school email; personal email is auto-rejected.",
     "featured": false,
     "icon": "🎨",
+    "lastChecked": "2026-11-20",
     "link": "https://maihe334.ccwu.cc/en/figma-education.html",
-    "section": "dev",
-    "tag": "Design Tools",
-    "title": "🎨 Figma Education: Free Professional Plan for Students",
-    "status": "open",
-    "deadline": null,
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "required",
+    "section": "dev",
+    "sourceUrl": "https://www.figma.com/education/apply",
     "stages": [
       "high",
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "required",
-    "lastChecked": "2026-11-20",
-    "sourceUrl": "https://www.figma.com/education/apply",
-    "eligibility": "Students and teachers in class (university, high school, recognized bootcamps). Must apply with a school email; personal email is auto-rejected.",
+    "status": "open",
+    "tag": "Design Tools",
+    "title": "🎨 Figma Education: Free Professional Plan for Students",
     "verifyMethod": "School email application"
   },
   {
@@ -175,78 +175,78 @@
   },
   {
     "badge": "Free for Students",
+    "deadline": null,
     "desc": "$100 credit for 12 months for full-time students, 25+ free services, renewable every year while you're a student.",
+    "eligibility": "18+, full-time at a two- or four-year college/university. No credit card. School email, SheerID documents, or GitHub Student Pack.",
     "featured": false,
     "icon": "☁️",
+    "lastChecked": "2026-11-20",
     "link": "https://maihe334.ccwu.cc/en/azure-student.html",
-    "section": "dev",
-    "tag": "Cloud",
-    "title": "☁️ Azure for Students: $100 Credit, No Credit Card",
-    "status": "open",
-    "deadline": null,
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "preferred",
+    "section": "dev",
+    "sourceUrl": "https://azure.microsoft.com/free/students",
     "stages": [
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "preferred",
-    "lastChecked": "2026-11-20",
-    "sourceUrl": "https://azure.microsoft.com/free/students",
-    "eligibility": "18+, full-time at a two- or four-year college/university. No credit card. School email, SheerID documents, or GitHub Student Pack.",
+    "status": "open",
+    "tag": "Cloud",
+    "title": "☁️ Azure for Students: $100 Credit, No Credit Card",
     "verifyMethod": "SheerID / school email / GitHub Student Pack"
   },
   {
     "badge": "Free for Students",
+    "deadline": null,
     "desc": "Free web versions of Word, Excel and PowerPoint plus Teams after school-email verification. Free while you're a student.",
+    "eligibility": "Students/teachers whose school is a Microsoft education partner, with a school-issued email. Web apps only on the free A1 plan.",
     "featured": false,
     "icon": "📝",
+    "lastChecked": "2026-11-20",
     "link": "https://maihe334.ccwu.cc/en/microsoft365-education.html",
-    "section": "ai",
-    "tag": "Productivity",
-    "title": "📝 Microsoft 365 Education: Free Office for Students",
-    "status": "open",
-    "deadline": null,
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "required",
+    "section": "ai",
+    "sourceUrl": "https://www.microsoft365.com",
     "stages": [
       "high",
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "required",
-    "lastChecked": "2026-11-20",
-    "sourceUrl": "https://www.microsoft365.com",
-    "eligibility": "Students/teachers whose school is a Microsoft education partner, with a school-issued email. Web apps only on the free A1 plan.",
+    "status": "open",
+    "tag": "Productivity",
+    "title": "📝 Microsoft 365 Education: Free Office for Students",
     "verifyMethod": "School email"
   },
   {
     "badge": "Student Discounts",
+    "deadline": null,
     "desc": "Spotify $6.99/mo with Hulu, Prime Student free for 6 months, YouTube student pricing — all in one guide.",
+    "eligibility": "Spotify, Prime and YouTube student pricing; prices shown are US. Most need yearly re-verification, max 4 years. Other countries: check local student pages.",
     "featured": false,
     "icon": "🎓",
+    "lastChecked": "2026-11-20",
     "link": "https://maihe334.ccwu.cc/en/student-discounts.html",
-    "section": "ai",
-    "tag": "Lifestyle",
-    "title": "🎓 Student Discounts: Spotify, Prime & More",
-    "status": "open",
-    "deadline": null,
     "regions": {
-      "mode": "include",
       "list": [
         "US"
-      ]
+      ],
+      "mode": "include"
     },
+    "schoolEmail": "preferred",
+    "section": "ai",
+    "sourceUrl": "https://www.spotify.com/student/",
     "stages": [
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "preferred",
-    "lastChecked": "2026-11-20",
-    "sourceUrl": "https://www.spotify.com/student/",
-    "eligibility": "Spotify, Prime and YouTube student pricing; prices shown are US. Most need yearly re-verification, max 4 years. Other countries: check local student pages.",
+    "status": "open",
+    "tag": "Lifestyle",
+    "title": "🎓 Student Discounts: Spotify, Prime & More",
     "verifyMethod": "SheerID / UNiDAYS (varies)"
   },
   {
@@ -260,45 +260,55 @@
     "title": "🛡️ Maihe VPN: Subscription Client, Closed Testers Wanted"
   },
   {
-    "title": "ChatGPT Plus Student",
-    "desc": "Was 4 months of Plus free for students.",
-    "icon": "🤖",
-    "link": null,
-    "status": "ended",
-    "deadline": "2026-10-31",
-    "regions": {
-      "mode": "global"
-    },
-    "stages": [
-      "undergrad",
-      "grad"
-    ],
-    "schoolEmail": "preferred",
-    "eligibility": "Offer closed Oct 31, 2026. No longer claimable.",
-    "verifyMethod": "—",
-    "lastChecked": "2026-11-20",
-    "sourceUrl": null,
-    "toolOnly": true
+    "badge": "Tutorial",
+    "desc": "A free VPN research project from the University of Tsukuba, run on volunteer servers. How to use it, plus the logging, quality and availability limits to know first.",
+    "featured": false,
+    "icon": "🌐",
+    "link": "https://maihe334.ccwu.cc/en/vpn-gate-guide.html",
+    "section": "dev",
+    "tag": "Free/VPN",
+    "title": "🌐 VPN Gate: Free VPN Research Project from the University of Tsukuba"
   },
   {
-    "title": "Cursor Student Pro",
-    "desc": "Was 1 year of Cursor Pro free for students.",
-    "icon": "🖱️",
+    "deadline": "2026-10-31",
+    "desc": "Was 4 months of Plus free for students.",
+    "eligibility": "Offer closed Oct 31, 2026. No longer claimable.",
+    "icon": "🤖",
+    "lastChecked": "2026-11-20",
     "link": null,
-    "status": "ended",
-    "deadline": "2026-06-25",
     "regions": {
       "mode": "global"
     },
+    "schoolEmail": "preferred",
+    "sourceUrl": null,
     "stages": [
       "undergrad",
       "grad"
     ],
-    "schoolEmail": "preferred",
+    "status": "ended",
+    "title": "ChatGPT Plus Student",
+    "toolOnly": true,
+    "verifyMethod": "—"
+  },
+  {
+    "deadline": "2026-06-25",
+    "desc": "Was 1 year of Cursor Pro free for students.",
     "eligibility": "Offer closed Jun 25, 2026. No longer claimable.",
-    "verifyMethod": "—",
+    "icon": "🖱️",
     "lastChecked": "2026-11-20",
+    "link": null,
+    "regions": {
+      "mode": "global"
+    },
+    "schoolEmail": "preferred",
     "sourceUrl": null,
-    "toolOnly": true
+    "stages": [
+      "undergrad",
+      "grad"
+    ],
+    "status": "ended",
+    "title": "Cursor Student Pro",
+    "toolOnly": true,
+    "verifyMethod": "—"
   }
 ]
